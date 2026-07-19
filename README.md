@@ -1,6 +1,6 @@
 # CERIT-SC Infra Skills
 
-Domain-specific skills for Claude Code that capture the rules, conventions, and hard-won pitfalls for operating on [CERIT-SC Kubernetes cluster](https://docs.cerit.io) (CIS-restricted, single-namespace RBAC, `cerit.io/ai-karel/` image registry -- **adjust accordingly**!).
+Domain-specific skills for Claude Code that capture the rules, conventions, and hard-won pitfalls for operating on [CERIT-SC Kubernetes cluster](https://docs.cerit.io) (CIS-restricted, single-namespace RBAC, `cerit.io/ai-karel/` image registry — **adjust accordingly**!).
 
 There are two parallel sets of skills:
 
@@ -12,13 +12,13 @@ Each skill is a directory containing a `SKILL.md` (frontmatter `name` + `descrip
 ## Skills
 
 ### `docker`
-Building container images for the `cerit.io/ai-karel/` registry (addjust to your own repo!). Covers numeric `USER`, non-root runtime, ports >1024, `:dev` tag for push + `@sha256:<digest>` for manifests, and push-retry behavior. The `hermes` version adds: registry namespace-scoping (push only works to `ai-karel/`), verifying image contents without `docker run`, the derived non-root image pattern for root-running upstreams, and the no-build kubelet `runAsUser` override pattern.
+Building container images for the `cerit.io/ai-karel/` registry (**addjust to your own repo!**). Covers numeric `USER`, non-root runtime, ports >1024, `:dev` tag for push + `@sha256:<digest>` for manifests, and push-retry behavior. The `hermes` version adds: registry namespace-scoping (push only works to `ai-karel/`), verifying image contents without `docker run`, the derived non-root image pattern for root-running upstreams, and the no-build kubelet `runAsUser` override pattern.
 
 ### `k8s`
 The rulebook for every Kubernetes manifest in this environment. Mandatory pod/container `securityContext`, `resources` (`limits.cpu` ≥ 1), image references by digest, three ingress methods (Gateway API shared gateway, Gateway API custom domain, Traefik `IngressRoute`) with required HTTP→HTTPS redirect, ingress-only `NetworkPolicy` rules with explicit ports, and how to wire up stateful operator instances (CNPG/Dragonfly/OpenSearch/MariaDB). The `hermes` version adds: `fsGroup` for ephemeral/PVC volumes, the hyphen (not dot) hostname separator, the Helm-template YAML-validator pitfall, ConfigMap rollout-restart, multi-component chart crosslinking, nginx multi-server-block pitfalls, and the full operator pitfall tables.
 
 ### `k8s-cluster-environment`
-What's specific to this cluster: the CIS security profile, single-namespace RBAC (`personal-cerituser-ns` -- **adjust to your namespace**), preconfigured default namespace, names of shared operator namespaces, and what `kubectl` queries are/aren't allowed. The `hermes` version adds: kind/short-name collisions (`cluster.postgresql.cnpg.io` vs `cluster.x-k8s.io`), and `kubectl run` being rejected by PodSecurity "restricted" (use `kubectl port-forward` instead).
+What's specific to this cluster: the CIS security profile, single-namespace RBAC (`personal-cerituser-ns` — **adjust to your namespace**), preconfigured default namespace, names of shared operator namespaces, and what `kubectl` queries are/aren't allowed. The `hermes` version adds: kind/short-name collisions (`cluster.postgresql.cnpg.io` vs `cluster.x-k8s.io`), and `kubectl run` being rejected by PodSecurity "restricted" (use `kubectl port-forward` instead).
 
 ### `local-environment`
 What's available on the host (`bash`, `python3`, `docker`, `git`, `kubectl`, `helm`) and what's not (`node`/`npm`/`pnpm` — run inside a one-shot Docker container). The `hermes` version adds: `docker-compose` is v1 (binary is `docker-compose`, not `docker compose`), terminal password-masking behavior, and the hard rule never to install Node tooling on the host.
